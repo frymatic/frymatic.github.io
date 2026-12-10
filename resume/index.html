@@ -14,6 +14,90 @@
         <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
+
+        <!-- Compact resume layout; existing theme, colors, fonts and assets retained. -->
+        <style id="resume-compact-layout">
+            .resume-entry-header {
+                display: flex;
+                flex-direction: column;
+                gap: .2rem;
+                margin-bottom: .4rem;
+            }
+            .resume-entry-main, .resume-entry-date, .resume-entry-body {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+            .resume-entry-date { font-size: .9rem; line-height: 1.4; }
+            .resume-entry + .resume-entry {
+                border-top: 1px solid rgba(0, 0, 0, .10);
+                margin-top: .9rem;
+                padding-top: .9rem;
+            }
+            .resume-entry-body > :last-child { margin-bottom: 0; }
+            .resume-entry-body ul { padding-left: 1.3rem; margin: 0 0 .4rem; }
+            .resume-entry-body p { margin-bottom: .3rem; }
+            .resume-note { margin: .4rem 0 .15rem; }
+            @media screen {
+                section.resume-section {
+                    display: block;
+                    min-height: 0;
+                    padding: 1.15rem 1rem;
+                    max-width: 80rem;
+                    overflow-wrap: anywhere;
+                    scroll-margin-top: 3.75rem;
+                }
+                section.resume-section .resume-section-content { min-width: 0; }
+                .resume-section h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.02; }
+                .resume-section h2 { font-size: clamp(1.85rem, 3vw, 2.65rem); line-height: 1.12; }
+                .resume-section h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.14; }
+                .resume-section .subheading { font-size: 1.25rem; line-height: 1.25; }
+                .resume-section .mb-5 { margin-bottom: .85rem !important; }
+                .resume-section .mb-3 { margin-bottom: .5rem !important; }
+                .resume-section p { margin-bottom: .55rem; }
+                .resume-section p.lead { font-size: 1.05rem; line-height: 1.5; }
+                .resume-section .resume-entry-body > :last-child { margin-bottom: 0; }
+                .resume-entry-body { line-height: 1.45; }
+                .resume-entry-body li + li { margin-top: .1rem; }
+                #about h1 { margin-bottom: .3rem !important; }
+                .social-icons { display: flex; flex-wrap: wrap; gap: .55rem; }
+                .social-icons .social-icon {
+                    width: 2.75rem; height: 2.75rem; font-size: 1.25rem;
+                    margin: 0;
+                }
+                .dev-icons {
+                    display: flex; flex-wrap: wrap; align-items: center;
+                    gap: .5rem 1rem; font-size: 2rem; margin-bottom: 0;
+                }
+                .dev-icons .list-inline-item { margin: 0; }
+                #awards .fa-ul { margin-left: 1.8rem; line-height: 1.5; }
+                #awards .fa-ul li + li { margin-top: .2rem; }
+                @media (min-width: 768px) {
+                    section.resume-section { padding: 1.5rem 1.75rem; }
+                }
+                @media (min-width: 992px) {
+                    body { padding-left: 13.5rem; }
+                    #sideNav { width: 13.5rem; }
+                    #sideNav .navbar-brand .img-profile { max-width: 8.5rem; max-height: 8.5rem; }
+                    section.resume-section { padding: 1.5rem 2rem; scroll-margin-top: 0; }
+                }
+                @media (min-width: 1200px) {
+                    .resume-entry-header {
+                        flex-direction: row;
+                        align-items: baseline;
+                        justify-content: space-between;
+                        gap: .25rem 1.25rem;
+                    }
+                    .resume-entry-main { flex: 1 1 0; }
+                    .resume-entry-date { flex: 0 1 42%; text-align: right; }
+                }
+                @media (max-width: 575.98px) {
+                    .resume-entry + .resume-entry { margin-top: .75rem; padding-top: .75rem; }
+                    .resume-section .subheading { font-size: 1.15rem; }
+                    .resume-entry-date { font-size: .85rem; }
+                    .dev-icons { font-size: 1.8rem; }
+                }
+            }
+        </style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -63,27 +147,32 @@
                 <div class="resume-section-content">
                     <h2 class="mb-5">Experience</h2>
                     
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Python Developer</h3>
-                            <div class="subheading mb-3"><a href="https://www.clapself.com/learning/from-cognition-to-code-how-this-tech-consultant-is-revolutionizing-applied-ai/va46WQ0GK9Kj">Clapself</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Python Developer</h3>
+                                <div class="subheading"><a href="https://www.clapself.com/learning/from-cognition-to-code-how-this-tech-consultant-is-revolutionizing-applied-ai/va46WQ0GK9Kj">Clapself</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Remote || January 2024 - Present</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li><a href="https://developer.accela.com/docs/index.html">Integrated Accela API</a></li>
                                 <li>ETL 100k+ permits across 41 jurisdictions</li>
                                 <li>Sourced 250k+ contacts for internal registry</li>
                                 <li>AWS EC2, Python, Selenium, BeautifulSoup</li>
                             </ul>
-                            </p>
-                            <hr class="m-0" />
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Remote || January 2024 - Present</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Fractional CTO</h3>
-                            <div class="subheading mb-3">My Legal Coach [DEFUNCT]</div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Fractional CTO</h3>
+                                <div class="subheading">My Legal Coach [DEFUNCT]</div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Burlingame, CA || March 2023 - February 2025</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Built Python ETL pipeline from Web to CRM for Client Acquisition, grew contacts database by 3,000%</li>
                                 <li>Administered Google Workspace</li>
@@ -95,37 +184,39 @@
                                 <li>AWS Lambda, EC2, S3, Cognito, API Gateway</li>
                                 <li>Solution engineering for LLM-powered paralegal bot</li>
                             </ul>
-                            </p>
-                            <hr class="m-0" />
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Burlingame, CA || March 2023 - February 2025</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Python Usergroup Organizer & MC</h3>
-                            <div class="subheading mb-3"><a href="https://www.youtube.com/playlist?list=PL3CFxWkInqFhUQigC_kDKy4x7H0wx4Al5">Sacramento Python User Group Meetup & Podcast</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Python Usergroup Organizer & MC</h3>
+                                <div class="subheading"><a href="https://www.youtube.com/playlist?list=PL3CFxWkInqFhUQigC_kDKy4x7H0wx4Al5">Sacramento Python User Group Meetup & Podcast</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Remote || January 2020 - Present</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Took over this monthly networking event for Sacramento Area Pythonistas of all levels at the Urban Hive</li>
                                 <li>Topics presented by community volunteers</li>
                                 <li>Pizza and Beer!</li>
                                 <li>Pivoted Community to <a href="https://www.youtube.com/watch?v=aSvZQ8Bdbmc">Online Events</a> with the advent of nCOVID-19</li>
                             </ul>
-                            Past Sponsors: 
+                            <div class="resume-note">Past Sponsors:</div>
                             <ul>
-                                <li><a href="https://www.theurbanhive.com/">Urban Hive</a>
+                                <li><a href="https://www.theurbanhive.com/">Urban Hive</a></li>
                                 <li><a href="https://www.fullstacklabs.co/">FullStack Labs (Granite Bay)</a></li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Remote || January 2020 - Present</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Development Engineer III</h3>
-                            <div class="subheading mb-3"><a href="https://www.meetup.com/sacramentopython">StaffUp</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Development Engineer III</h3>
+                                <div class="subheading"><a href="https://www.meetup.com/sacramentopython">StaffUp</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || December 2021 - December 2022</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Making Slack bots for the Salesforce M&A Integrations Team</li>
                                 <li>Enhance NodeJS based inter-CRM chat bot</li>
@@ -135,16 +226,17 @@
                                 <li>Implemented Smart Events Framework based on AWS (SNS, SQS, Cognito, Lambda) for asynchronous handling of bot messaging</li>
                                 <li>Design, architected, and prototyped Public Safety Answering Point SaaS using chat bots and WebRTC to support Ukraine War and 988 rollout</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || December 2021 - December 2022</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Python CRM Developer</h3>
-                            <div class="subheading mb-3"><a href="https://www.gogenow.com">Global Energy/Blue Sky Energy</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Python CRM Developer</h3>
+                                <div class="subheading"><a href="https://www.gogenow.com">Global Energy/Blue Sky Energy</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Roseville, CA || March 2020 - July 2023</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Salesforce ETL, 1.63 GB, 6.2 million rows</li>
                                 <li>Principal software architect and engineer, GitHub repo owne</li>
@@ -157,16 +249,17 @@
                                 <li>AE - 16.7% close rate</li>
                                 <li>SM - Managed dialing team call volume increase of >100% MoM, each month, from April to August</li>
                             </ul>
-                            </p>
-                            <hr class="m-0" />
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Roseville, CA || March 2020 - July 2023</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Python Developer</h3>
-                            <div class="subheading mb-3"><a href="https://www.americanrivergold.com">American River Gold</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Python Developer</h3>
+                                <div class="subheading"><a href="https://www.americanrivergold.com">American River Gold</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Sacramento, CA || October 2019 - Present</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Refactored Django stack to current Flask oriented stack</li>
                                 <li>Developed lightweight API serving platform</li>
@@ -185,32 +278,34 @@
                                 <li>Implemented Twilio API for end user SMS handling, two way</li>
                                 <li>Utilized GSuite for email and document management</li>
                             </ul>
-                            </p>
-                            <hr>   
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Sacramento, CA || October 2019 - Present</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Community Manager</h3>
-                            <div class="subheading mb-3"><a href="https://apkpure.com/earlytab/com.earlytab">Early Tab</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Community Manager</h3>
+                                <div class="subheading"><a href="https://apkpure.com/earlytab/com.earlytab">Early Tab</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || October 2016 - December 2019</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Developed social media publishing pipeline</li>
                                 <li>Organized live community events at local businesses</li>
                                 <li>Established beta program for customer driven product ideas</li>
                                 <li>Implemented customer support system</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || October 2016 - December 2019</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Product Specialist</h3>
-                            <div class="subheading mb-3"><a href="https://gsuite.google.com/products/meet/">Milestone Technologies (Google)</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Product Specialist</h3>
+                                <div class="subheading"><a href="https://gsuite.google.com/products/meet/">Milestone Technologies (Google)</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Mountain View, CA ||November 2015 - February 2016</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Focused on Global Account Renewals for Annual Licenses, Video Conferencing Solutions</li>
                                 <li>Developed Process Playbook for Customer Success</li>
@@ -219,32 +314,34 @@
                                 <li>Forged team of contractors in GBU into tight community, MTV and ATX locations</li>
                                 <li>Automated subscription renewal messaging campaigns</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Mountain View, CA ||November 2015 - February 2016</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Operations Contractor</h3>
-                            <div class="subheading mb-3"><a href="https://www.producthunt.com/posts/kid-carpool">Kid CarPool</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Operations Contractor</h3>
+                                <div class="subheading"><a href="https://www.producthunt.com/posts/kid-carpool">Kid CarPool</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || February 2015 - July 2016</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Implemented Customer Support system </li>
                                 <li>Developed Process Playbook for Customer Success</li>
                                 <li>Developed core founding architecture: Business Model, Financial Model, User Growth Model Implemented company billing system</li>
                                 <li>Recruited, hired and trained remote team for User Operations department</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || February 2015 - July 2016</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Co-Founder, Director of Operations</h3>
-                            <div class="subheading mb-3"><a href="https://www.fastcompany.com/3026301/ex-zynga-and-google-engineers-help-you-book-a-foreign-medical-procedure">Emissary Medical Tourism</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Co-Founder, Director of Operations</h3>
+                                <div class="subheading"><a href="https://www.fastcompany.com/3026301/ex-zynga-and-google-engineers-help-you-book-a-foreign-medical-procedure">Emissary Medical Tourism</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco || August 2013 - May 2015</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Reviewed 1000+ International Hospitals</li>
                                 <li>Conducted profitable market research expeditions</li>
@@ -254,16 +351,17 @@
                                 <li>Founded Sales organization</li>
                                 <li>Founded Operations organization</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco || August 2013 - May 2015</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Senior Manager, Community</h3>
-                            <div class="subheading mb-3"><a href="https://www.kixeye.com">KIXEYE</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Senior Manager, Community</h3>
+                                <div class="subheading"><a href="https://www.kixeye.com">KIXEYE</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || September 2012 - August 2013</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Managed team of Community Managers for KIXEYE Games</li>
                                 <li>Directed team of forum moderators in 5 countries, 4 timezones</li>
@@ -275,16 +373,17 @@
                                 <li>Created and Manage Battle Pirates Test Community</li>
                                 <li>Designed Social Media Editorial Pipeline</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || September 2012 - August 2013</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Product Manager</h3>
-                            <div class="subheading mb-3"><a href="https://www.6waves.com">6waves</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Product Manager</h3>
+                                <div class="subheading"><a href="https://www.6waves.com">6waves</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || March 2012 - August 2012</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Managed 27-member team of volunteer community moderators</li>
                                 <li>Salvaged existing game community around Ravenworld Franchise</li>
@@ -298,16 +397,17 @@
                                 <li>Ran 1st class of sf.citi Internship program (Mayor Lee, Ron Conway)</li>
                                 <li>Recruited, on-boarded, and trained an ideally experienced, high quality replacement</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || March 2012 - August 2012</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Head of Community</h3>
-                            <div class="subheading mb-3"><a href="https://venturebeat.com/2010/10/17/wsj-reports-facebook-apps-including-banned-lolapps-games-transmitted-private-user-data/">Lolapps, Inc.</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Head of Community</h3>
+                                <div class="subheading"><a href="https://venturebeat.com/2010/10/17/wsj-reports-facebook-apps-including-banned-lolapps-games-transmitted-private-user-data/">Lolapps, Inc.</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || January 2009 - March 2012</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Led team of Community Managers for Ravenworld Games through all phases of development</li>
                                 <li>Built and Managed Social Media Marketing Strategy for 6L Games</li>
@@ -322,69 +422,71 @@
                                 <li>Designed, implemented and managed processes to integrate user feedback into product roadmap• Designed, implemented and managed application developer support handbook</li>
                                 <li>Designed, implemented and managed FAQs for application developers</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || January 2009 - March 2012</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Interaction Designer</h3>
-                            <div class="subheading mb-3"><a href="https://www.dnb.com/business-directory/company-profiles.ekoventure.567e6a0b7258225548d58637448911e8.html">ekoVenture</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Interaction Designer</h3>
+                                <div class="subheading"><a href="https://www.dnb.com/business-directory/company-profiles.ekoventure.567e6a0b7258225548d58637448911e8.html">ekoVenture</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Francisco, CA || July 2008 - July 2008</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Designed adventure browsing interface</li>
                                 <li>Developed HTML/CSS</li>
                                 <li>Created marketing content for adventure listings</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Francisco, CA || July 2008 - July 2008</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Research Manager</h3>
-                            <div class="subheading mb-3"><a href="https://www.tiburonstrategicadvisors.com">Tiburon Strategic Advisors</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Research Manager</h3>
+                                <div class="subheading"><a href="https://www.tiburonstrategicadvisors.com">Tiburon Strategic Advisors</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Tiburon, CA ||February 2008 - May 2008</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Dialed financial industry executives to market firm's annual summit</li>
                                 <li>Edited Financial Industry Benchmarking & Best Practices report, 1800+ <a href="https://www.slideshare.net/interviewcoach/mckinsey-slides-examples">McKinsey slides</a></li>
                                 <li>Developed marketing contacts database, 100% accuracy</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Tiburon, CA ||February 2008 - May 2008</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Jr. Developer, DBA</h3>
-                            <div class="subheading mb-3"><a href="https://www.prnewswire.com/news-releases/marketron-acquires-msnap-104013183.html">mSnap, Inc.</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Jr. Developer, DBA</h3>
+                                <div class="subheading"><a href="https://www.prnewswire.com/news-releases/marketron-acquires-msnap-104013183.html">mSnap, Inc.</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">San Diego, CA || March 2007 - December 2007</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Designed data structures for 3 professional sports alerts applications (ESPN alerts: NFL, MLB, NBA)</li>
                                 <li>Streamlined weekly campaign reporting, client facing</li>
                                 <li>Maintained internal contacts database, 4+million numbers</li>
                                 <li>Traveled to concerts around US, administered local use of mSnap Text2Screen platform</li>
                             </ul>
-                            </p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">San Diego, CA || March 2007 - December 2007</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0">Web Development Intern</h3>
-                            <div class="subheading mb-3"><a href="https://www.oracle.com">ORACLE</a></div>
-                            <p>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0">Web Development Intern</h3>
+                                <div class="subheading"><a href="https://www.oracle.com">ORACLE</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Rocklin, CA || May 2000 - December 2000</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <ul>
                                 <li>Spreadsheet jockey</li>
                                 <li>Designed internal portal for Procurement dept.</li>
                             </ul>
-                            </p>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Rocklin, CA || May 2000 - December 2000</span></div>
                     </div>
                 </div>
             </section>
@@ -393,43 +495,56 @@
             <section class="resume-section" id="education">
                 <div class="resume-section-content">
                     <h2 class="mb-5">Education</h2>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0"><a href="https://www.sierracollege.edu/">Sierra College</a></h3>
-                            <div class="subheading mb-3">Computer Science</div>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0"><a href="https://www.sierracollege.edu/">Sierra College</a></h3>
+                                <div class="subheading">Computer Science</div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Rocklin, CA || January 2019 - June 2020</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <p>GPA: 4.0</p>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Rocklin, CA || January 2019 - June 2020</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0"><a href="https:/www.ucsd.edu">University of California San Diego</a></h3>
-                            <div class="subheading mb-3"><a href="https://imgur.com/v5i7GDu">Bachelor of Science</a></div>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0"><a href="https:/www.ucsd.edu">University of California San Diego</a></h3>
+                                <div class="subheading"><a href="https://imgur.com/v5i7GDu">Bachelor of Science</a></div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">La Jolla, CA || September 2004 - June 2007</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <div><a href="https://en.wikipedia.org/wiki/Cognitive_science">Cognitive Science</a> - <a href="http://cogsci.ucsd.edu/undergraduates/major/design-interaction.html">Human Computer Interaction specilization</a><p>
                             <a href="http://www.nmnathletics.com/ViewArticle.dbml?DB_OEM_ID=5800&ATCLID=202919">Triton Swimming & Diving</a></p>
                             </div>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">La Jolla, CA || September 2004 - June 2007</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0"><a href="https://www.sierracollege.edu/">Sierra College</a></h3>
-                            <div class="subheading mb-3">Associate of Science</div>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0"><a href="https://www.sierracollege.edu/">Sierra College</a></h3>
+                                <div class="subheading">Associate of Science</div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Rocklin, CA || August 2002 - May 2004</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <div>Engineering</div>
-                            <p></p>
-                            <hr>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Rocklin, CA || August 2002 - May 2004</span></div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
-                        <div class="flex-grow-1">
-                            <h3 class="mb-0"><a href="https://www.rjuhsd.us/granitebay">Granite Bay High School</a></h3>
-                            <div class="subheading mb-3">GED/AS</div>
+                    <div class="resume-entry">
+                        <div class="resume-entry-header">
+                            <div class="resume-entry-main">
+                                <h3 class="mb-0"><a href="https://www.rjuhsd.us/granitebay">Granite Bay High School</a></h3>
+                                <div class="subheading">GED/AS</div>
+                            </div>
+                            <div class="resume-entry-date"><span class="text-primary">Granite Bay, CA || August 1998 - May 2002</span></div>
+                        </div>
+                        <div class="resume-entry-body">
                             <div><a href="http://www.eurekausd.org/Departments/Curriculum-and-Instruction/GATE-and-Enrichment/index.html">GATE Program</a></div>
                             <div>Electrical Engineering</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">Granite Bay, CA || August 1998 - May 2002</span></div>
                     </div>
                 </div>
             </section>
@@ -449,16 +564,16 @@
                         <li class="list-inline-item"><i class="fab fa-css3-alt"></i></li>
                         
                         <li class="list-inline-item"><i class="fab fa-google"></i></li>
-                        <li class="list-inline-item"><i class="fab fa-salesforce"></i>
+                        <li class="list-inline-item"><i class="fab fa-salesforce"></i></li>
                         <li class="list-inline-item"><i class="fab fa-trello"></i></li>
                         <li class="list-inline-item"><i class="fab fa-adobe"></i></li>
-                       </li>
                         <li class="list-inline-item"><i class="fab fa-wordpress"></i></li>
                         <li class="list-inline-item"><i class="fab fa-microsoft"></i></li>
                         
                         
                     </ul>
                    
+                </div>
             </section>
             <hr class="m-0" />
             <!-- Interests-->
